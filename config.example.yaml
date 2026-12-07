@@ -1,0 +1,38 @@
+# Copie para config.yaml e preencha.
+
+# Para onde vão os alertas: "self" = chat com você mesmo (Mensagem para mim)
+notify_to: self
+
+# Mensagens mais antigas que isso são ignoradas pelo job de anúncios
+max_age_hours: 24
+
+# JIDs dos grupos (pegue com: npm run groups -- <parte do nome>)
+groups:
+  anuncios: []
+  #  - 120363000000000000@g.us
+  profissional: []
+
+interests:
+  - name: Monitor portátil
+    keywords:
+      - monitor portatil
+      - portable monitor
+      - monitor usb-c
+      - segunda tela
+      - monitor
+    notes: >
+      Monitor portátil (13 a 18 polegadas, USB-C/mini-HDMI). Interessa venda ou promoção.
+      Não interessa: pedidos de compra ("procuro", "compro"), monitor de bebê, monitores de mesa.
+    max_price: null
+
+profissional:
+  repo: ~/path/to/your/api
+  extra_dirs:
+    - ~/path/to/your/app
+  tasks_file: TAREFAS.md
+  model: sonnet
+  effort: high
+  context_messages: 30
+  # Grupos de teste (suas mensagens contam como de um colega): test_groups: [jid]
+  notes: >
+    Breve descrição do sistema (stack, onde fica o back e o front) e regras do time.

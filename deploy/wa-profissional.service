@@ -1,0 +1,8 @@
+[Unit]
+Description=WhatsApp work group assistant
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+Environment=PATH=@PATH@
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning src/profissional.ts

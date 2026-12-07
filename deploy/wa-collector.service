@@ -1,0 +1,13 @@
+[Unit]
+Description=WhatsApp collector (Baileys)
+After=network-online.target
+
+[Service]
+WorkingDirectory=@ROOT@
+Environment=PATH=@PATH@
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning src/collector.ts
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

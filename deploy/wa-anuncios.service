@@ -1,0 +1,8 @@
+[Unit]
+Description=WhatsApp anuncios matcher
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+Environment=PATH=@PATH@
+ExecStart=@NODE@ --disable-warning=ExperimentalWarning src/anuncios.ts

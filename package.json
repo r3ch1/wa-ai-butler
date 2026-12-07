@@ -1,0 +1,32 @@
+{
+  "name": "wa-ai-butler",
+  "version": "0.1.0",
+  "description": "Personal WhatsApp assistant: deal alerts and code-aware reply drafts, approved by you",
+  "scripts": {
+    "collector": "node --disable-warning=ExperimentalWarning src/collector.ts",
+    "pair": "node --disable-warning=ExperimentalWarning src/collector.ts",
+    "groups": "node --disable-warning=ExperimentalWarning src/groups.ts",
+    "anuncios": "node --disable-warning=ExperimentalWarning src/anuncios.ts",
+    "typecheck": "tsc --noEmit",
+    "install-services": "bash deploy/install.sh",
+    "logs": "journalctl --user -u wa-collector -u wa-anuncios -u wa-profissional -f",
+    "profissional": "node --disable-warning=ExperimentalWarning src/profissional.ts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "baileys": "^7.1.1",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/qrcode-terminal": "^0.12.2",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "private": true
+}
