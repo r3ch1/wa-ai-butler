@@ -1,5 +1,5 @@
 import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
-import { db, enqueue, getCheckpoint, now, setCheckpoint } from './db.ts'
+import { db, enqueue, getCheckpoint, notifyFailure, now, setCheckpoint } from './db.ts'
 import { loadConfig } from './config.ts'
 import { askClaude } from './claude.ts'
 
@@ -248,5 +248,6 @@ async function main() {
 
 main().catch((e) => {
   console.error(e)
+  if (!DRY) notifyFailure('profissional', e)
   process.exit(1)
 })

@@ -90,3 +90,11 @@ export function setCheckpoint(job: string, rowid: number) {
     'INSERT INTO checkpoints (job, last_rowid) VALUES (?, ?) ON CONFLICT(job) DO UPDATE SET last_rowid = excluded.last_rowid'
   ).run(job, rowid)
 }
+
+export function notifyFailure(job: string, err: unknown, everyHours = 6) {
+  const key = `fail:${job}`
+  if (now() - getCheckpoint(key) < everyHours * 3600) return
+  const msg = String((err as Error)?.message ?? err).split('\n')[0].slice(0, 300)
+  enqueue(`🤖 ⚠️ O job *${job}* falhou: ${msg}\nAs mensagens não se perdem: ele tenta de novo na próxima rodada. Veja: npm run logs`)
+  setCheckpoint(key, now())
+}

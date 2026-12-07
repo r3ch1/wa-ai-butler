@@ -5,6 +5,7 @@ After=network-online.target
 [Service]
 WorkingDirectory=@ROOT@
 Environment=PATH=@PATH@
+EnvironmentFile=-%h/.config/wa-ai-butler/env
 ExecStart=@NODE@ --disable-warning=ExperimentalWarning src/collector.ts
 Restart=always
 RestartSec=10

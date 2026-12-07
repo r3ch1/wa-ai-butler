@@ -44,7 +44,13 @@ It uses your existing [Claude Code](https://claude.com/claude-code) login (`clau
 ## Requirements
 
 - Node.js 22.18+ (it uses native TypeScript type stripping and `node:sqlite`)
-- Claude Code installed and logged in (`claude` in your PATH)
+- Claude Code installed and logged in (`claude` in your PATH). For unattended runs, prefer a long-lived token:
+  ```bash
+  claude setup-token
+  mkdir -p ~/.config/wa-ai-butler
+  echo 'CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.config/wa-ai-butler/env && chmod 600 ~/.config/wa-ai-butler/env
+  ```
+  The services load this file automatically. If a job fails (expired login, rate limit...), you get a WhatsApp warning at most every 6 h, and the job retries on its next run.
 - Linux with systemd user services (WSL2 with systemd works) to run it in the background
 
 ## Setup

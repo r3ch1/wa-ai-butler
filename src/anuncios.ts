@@ -1,4 +1,4 @@
-import { db, enqueue, getCheckpoint, now, setCheckpoint } from './db.ts'
+import { db, enqueue, getCheckpoint, notifyFailure, now, setCheckpoint } from './db.ts'
 import { loadConfig, normalize, type Interest } from './config.ts'
 import { askClaude } from './claude.ts'
 
@@ -131,5 +131,6 @@ async function main() {
 
 main().catch((e) => {
   console.error(e)
+  if (!DRY) notifyFailure('anuncios', e)
   process.exit(1)
 })
